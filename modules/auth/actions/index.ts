@@ -38,6 +38,55 @@ async function onBoardUser() {
     }
 };
 
+async function currentUserRole() {
+    try {
+        const user = await currentUser();
+
+        if (!user) {
+            return {
+                success: false,
+                error: "No authenticated user found",
+            };
+        }
+        const { id } = user;
+        const userRole = await prisma.user.findUnique({
+            where: { clerkId: id },
+            select: { role: true },
+        });
+
+        return userRole?.role;
+    } catch (error) {
+        console.error("Error occurred while fetching user role:", error);
+        return null;
+    }
+};
+
+async function getCurrentUserData() {
+    try {
+        const user = await currentUser();
+
+        if (!user) {
+            return {
+                success: false,
+                error: "No authenticated user found"
+            };
+        }
+
+        const { id } = user;
+        const userData = await prisma.user.findUnique({
+            where: { clerkId: id },
+            select: { firstName: true, lastName: true, imageUrl: true, email: true },
+        });
+
+        return { ...userData };
+    } catch (error) {
+        console.error("Error occurred while fetching current user data:", error);
+        return null;
+    }
+};
+
 export {
     onBoardUser,
+    currentUserRole,
+    getCurrentUserData,
 };
