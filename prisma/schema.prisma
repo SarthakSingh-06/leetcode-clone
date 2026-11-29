@@ -14,6 +14,14 @@ enum UserRole {
   @@map("user_roles")
 }
 
+enum DifficultyLevels {
+  EASY
+  MEDIUM
+  HARD
+
+  @@map("difficulty_levels")
+}
+
 model User {
   id        String      @id @default(uuid())
   clerkId   String      @unique @map("clerk_id")
@@ -25,8 +33,36 @@ model User {
   lastName  String?     @map("last_name")
   imageUrl  String?     @map("image_url")
 
+  problems  Problem[]
+
   createdAt DateTime    @default(now()) @map("created_at")
   updatedAt DateTime    @updatedAt @map("updated_at")
 
   @@map("users")
+}
+
+model Problem {
+  id String @id @default(uuid())
+  // basic info
+  title String @unique
+  description String
+  difficulty DifficultyLevels
+
+  tags String[]
+  example Json
+  constraints String
+  hints String?
+  editorial String?
+
+  testCases Json
+  codeSnippets Json
+  referenceSolutions Json
+
+  userId String @map("user_id")
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("problems")
 }

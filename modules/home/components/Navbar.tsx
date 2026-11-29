@@ -9,6 +9,7 @@ import {
 
 import { Button } from "@/components/ui/button";
 import { UserRole } from "@/prisma/generated/prisma/enums";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 export function Navbar(
     { userRole }: { userRole: any }
@@ -26,25 +27,25 @@ export function Navbar(
                     <div className="flex flex-row items-center justify-center gap-x-4">
                         <Link
                             href="/problems"
-                            className="text-sm font-medium text-zinc-600 dark:text-zinc-400  hover:text-cyan-600 cursor-pointer dark:hover:text-amber-400"
+                            className="text-sm font-medium text-zinc-600 dark:text-zinc-400  hover:text-cyan-600 cursor-pointer dark:hover:text-cyan-400"
                         >
                             Problems
                         </Link>
                         <Link
                             href="/about"
-                            className="text-sm font-medium text-zinc-600 dark:text-zinc-400  hover:text-cyan-600 cursor-pointer dark:hover:text-amber-400"
+                            className="text-sm font-medium text-zinc-600 dark:text-zinc-400  hover:text-cyan-600 cursor-pointer dark:hover:text-cyan-400"
                         >
                             About
                         </Link>
                         <Link
                             href="/profile"
-                            className="text-sm font-medium text-zinc-600 dark:text-zinc-400  hover:text-cyan-600 cursor-pointer dark:hover:text-amber-400"
+                            className="text-sm font-medium text-zinc-600 dark:text-zinc-400  hover:text-cyan-600 cursor-pointer dark:hover:text-cyan-400"
                         >
                             Profile
                         </Link>
                     </div>
                     <div className="flex items-center justify-self-end gap-4">
-                        {/* <ModeToggle /> */}
+                        <ThemeToggle />
                         <Show when={"signed-in"}>
                             {
                                 userRole && userRole === UserRole.ADMIN && (

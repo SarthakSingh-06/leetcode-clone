@@ -1,6 +1,6 @@
 import { ReactNode } from "react";
 
-import { Navbar } from "@/modules/home/Navbar";
+import { Navbar } from "@/modules/home/components/Navbar";
 import { currentUserRole } from "@/modules/auth/actions";
 
 async function RootLayout(

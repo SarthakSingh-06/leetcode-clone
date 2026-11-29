@@ -34,7 +34,7 @@ const envSchema = z.object({
     NEXT_PUBLIC_CLERK_SIGN_UP_FALLBACK_REDIRECT_URL: z
         .string("Clerk sign-up fallback redirect URL is required")
         .describe("Clerk sign-up fallback redirect URL for client-side authentication")
-        .default("/sign-up"),
+        .default("/"),
 });
 
 function createEnv(env: NodeJS.ProcessEnv){
