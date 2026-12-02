@@ -75,7 +75,7 @@ async function getCurrentUserData() {
         const { id } = user;
         const userData = await prisma.user.findUnique({
             where: { clerkId: id },
-            select: { firstName: true, lastName: true, imageUrl: true, email: true },
+            select: { id: true, firstName: true, lastName: true, imageUrl: true, email: true },
         });
 
         return { ...userData };

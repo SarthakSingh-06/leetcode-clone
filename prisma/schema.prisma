@@ -49,7 +49,7 @@ model Problem {
   difficulty DifficultyLevels
 
   tags String[]
-  example Json
+  examples Json
   constraints String
   hints String?
   editorial String?

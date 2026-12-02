@@ -35,6 +35,10 @@ const envSchema = z.object({
         .string("Clerk sign-up fallback redirect URL is required")
         .describe("Clerk sign-up fallback redirect URL for client-side authentication")
         .default("/"),
+    
+    RAPID_API_KEY: z
+        .string("Rapid API key is required")
+        .describe("Rapid API key for accessing Judge0 API"),
 });
 
 function createEnv(env: NodeJS.ProcessEnv){
