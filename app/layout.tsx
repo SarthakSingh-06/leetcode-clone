@@ -20,7 +20,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Leetcode-Clone",
+  title: "NeoCode",
   description: "AI writes the solution, but you brainstorm the idea.",
 };
 
